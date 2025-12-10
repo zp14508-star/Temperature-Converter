@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Temperature Converter</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script>
+        const categoryMapper = new Map([
+            ["F", "Fahrenheit"],
+            ["C", "Celsius"],
+            ["K", "Kelvin"]
+        ]);
+        const appendAlert = () => {
+            const wrapper = document.createElement('div')
+            wrapper.innerHTML = [
+                '<div class="alert alert-light alert-dismissible" role="alert">',
+                '   <div>Invalid Selection!</div>',
+                '   <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>',
+                '</div>'
+            ].join('')
+            document.getElementById('liveAlertPlaceholder').append(wrapper)
+        }
+        function convert() {
+            let temp = Number(document.getElementById("userInput").value);
+            let tempCategoryFrom = document.getElementById("tempCategoryFrom").value;
+            let tempCategoryTo = document.getElementById("tempCategoryTo").value;
+            if (tempCategoryFrom == tempCategoryTo) {
+                appendAlert();
+                return;
+            }
+            switch (tempCategoryFrom) {
+                case "C":
+                    document.getElementById("conversionResult").innerHTML = "Converted Value: " + convertCelsiue(temp, tempCategoryTo) + "° " + categoryMapper.get(tempCategoryTo);
+                    break;
+                case "F":
+                    document.getElementById("conversionResult").innerHTML = "Converted Value: " + convertFahrenheit(temp, tempCategoryTo) + "° " + categoryMapper.get(tempCategoryTo);
+                    break;
+                case "K":
+                    document.getElementById("conversionResult").innerHTML = "Converted Value: " + convertKevin(temp, tempCategoryTo) + "° " + categoryMapper.get(tempCategoryTo);
+                    break;
+                default:
+                    document.getElementById("warningMessage").innerHTML = "Invalid Selection!";
+                    break;
+            }
+        }
+
+        function convertCelsiue(temp, convertTo) {
+            console.log("convertCelsiue")
+            if (convertTo == "F") {
+                return temp * (9 / 5) + 32;
+            } else if (convertTo == "K") {
+                return temp + 273.15;
+            }
+        }
+
+        function convertFahrenheit(temp, convertTo) {
+            console.log("convertFahrenheit")
+            if (convertTo == "C") {
+                return (temp - 32) * (5 / 9);
+            } else if (convertTo == "K") {
+                return (temp - 32) * (5 / 9) + 273.15;
+            }
+        }
+
+        function convertKevin(temp, convertTo) {
+            console.log("convertKevin")
+            if (convertTo == "C") {
+                return temp - 273.15;
+            } else if (convertTo == "F") {
+                return (temp - 273.15) * (9 / 5) + 32;
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <div class="d-flex justify-content-center align-items-center vh-100 bg-custom-white ">
+        <div class=" container-sm px-3 text-center border rounded border-opacity-25" style="background-color: #eeeeee;">
+            <h3 class="my-3">Temprature Conversion</h3>
+            <div id="liveAlertPlaceholder"></div>
+            <div class="col container mx-auto p-3 ">
+                <label>Enter the value</label>
+                <input type="number" id="userInput" /><br>
+            </div>
+            <div class="col container mx-auto p-2 ">
+                <label>From:</label>
+                <select name="tempCategoryFrom" class="btn btn-info" id="tempCategoryFrom">
+                    <option value="C">Celsius</option>
+                    <option value="F">Fahrenheit</option>
+                    <option value="k">Kelvin</option>
+                </select>
+                <label>To:</label>
+                <select name="tempCategoryTo" class="btn btn-info" id="tempCategoryTo">
+                    <option value="C">Celsius</option>
+                    <option value="F">Fahrenheit</option>
+                    <option value="K">Kelvin</option>
+                </select><br>
+            </div>
+            <div class="col container mx-auto p-2 ">
+                <button id="convert" class="btn btn-primary" onclick="convert()">Convert</button>
+            </div>
+            <div class="col container mx-auto my-3 p-2 border p-2 mb-2 border-opacity-25">
+                <label id="conversionResult" name="conversionResult">
+                </label>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

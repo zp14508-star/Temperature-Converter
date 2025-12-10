@@ -1,0 +1,31 @@
+body{
+    background-color: aqua;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    margin: 20px;
+    padding: 10px;
+}
+
+h1{
+    color: rgb(252, 22, 22);
+    text-align: center;
+    text-transform: uppercase;
+    border: 2px solid red;
+}
+s
+p{
+    color: #444444;
+    font-size: 18px;
+
+}
+
+.highlight{
+    color: black;
+    font-weight: bold;
+    background-color: blue;
+    opacity: 0.3;
+    border-radius: 50px;
+    text-align: center;
+    width: 500px;
+    
+    padding: 20px;
+}
